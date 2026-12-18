@@ -142,7 +142,10 @@ final class HapticPlayback {
     if let timer = timer { player.removeTimeObserver(timer); self.timer = nil }
     observations.removeAll()
     notifications.forEach { NotificationCenter.default.removeObserver($0) }; notifications.removeAll()
-    engine?.stoppedHandler = nil; engine?.resetHandler = nil
+    // Core Haptics requires non-optional handlers; detach playback callbacks
+    // before stopping the engine so closing cannot trigger a restart.
+    engine?.stoppedHandler = { _ in }
+    engine?.resetHandler = {}
     engine?.stop(completionHandler:nil); engine = nil
     controller.player = nil
     let callback = onFinish; onFinish = nil
