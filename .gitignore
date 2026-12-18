@@ -1,0 +1,24 @@
+# Archivos locales del editor, no pertenecen al código móvil.
+.npm-cache/
+node_modules/
+**/node_modules/
+**/.expo/
+**/build/
+**/dist/
+**/ios/Pods/
+mobile/ios/
+mobile/android/
+*.mp4
+*.mov
+*.mkv
+*.srt
+*.haptic.json
+*.ipa
+*.zip
+*.log
+.env
+.env.*
+credentials.json
+*.p12
+*.mobileprovision
+.DS_Store

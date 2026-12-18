@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Haptic Studio",
+    "slug": "haptic-studio-mobile",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "platforms": ["ios"],
+    "ios": {
+      "bundleIdentifier": "com.jhonny.hapticstudio",
+      "supportsTablet": false,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "plugins": ["expo-document-picker", "expo-video"]
+  }
+}

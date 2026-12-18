@@ -1,0 +1,48 @@
+workflows:
+  ios-unsigned:
+    name: Haptic Studio - IPA sin firma
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    working_directory: mobile
+    environment:
+      node: 24.3.0
+      xcode: "27.2"
+      cocoapods: default
+      vars:
+        CI: "1"
+        EXPO_NO_TELEMETRY: "1"
+        RCT_NO_LAUNCH_PACKAGER: "1"
+    cache:
+      cache_paths:
+        - ~/.npm
+        - ~/Library/Caches/CocoaPods
+    scripts:
+      - name: Comprobar herramientas e instalar dependencias
+        script: |
+          set -euo pipefail
+          node --version
+          xcodebuild -version
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+      - name: Validar proyecto y formato de efectos
+        script: |
+          set -euo pipefail
+          npm run check
+          npx expo install --check
+      - name: Generar proyecto iOS y dependencias nativas
+        script: |
+          set -euo pipefail
+          npx expo prebuild --platform ios --no-install
+          cd ios
+          pod install
+      - name: Compilar Release para iPhone y empaquetar IPA sin firma
+        script: |
+          bash scripts/build-unsigned-ios.sh
+    artifacts:
+      - $CM_BUILD_DIR/mobile/build/ipa/*.ipa
+      - $CM_BUILD_DIR/mobile/build/logs/*.log
+      - $CM_BUILD_DIR/mobile/build/ipa/*.json
+      - $CM_BUILD_DIR/mobile/package-lock.json
